@@ -11,4 +11,4 @@ docker cp fonts/. $C:/fonts
 docker cp build/make.py $C:/build/make.py
 docker exec -u 1000 $C python /build/make.py $STYLE
 docker exec -u 1000 $C sh -c 'cd /home/app/out && pdftoppm -r 60 -png Referenzblatt_*.pdf ref && pdftoppm -r 50 -png Uebungsblaetter_*.pdf pr'
-mkdir -p PDFs && docker cp $C:/home/app/out/. PDFs/ && rm -f PDFs/*.png
+mkdir -p Druckvorlagen && docker cp $C:/home/app/out/. Druckvorlagen/ && rm -f Druckvorlagen/*.png
